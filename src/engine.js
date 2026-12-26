@@ -41,7 +41,7 @@
     TIME: 1, SPAN: 1, S: 1, DEL: 1, INS: 1, MARK: 1, SUB: 1, SUP: 1
   };
 
-  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-confirm', 'aria-description'];
   const SPLIT_WS = /^(\s*)([\s\S]*?)(\s*)$/;
 
   function norm(s) {
@@ -185,7 +185,7 @@
     }
     for (let i = 0; i < nodes.length; i++) translateTextNode(nodes[i]);
 
-    const attrs = root.querySelectorAll('[placeholder],[title],[aria-label],[alt]');
+    const attrs = root.querySelectorAll('[placeholder],[title],[aria-label],[alt],[data-confirm],[aria-description]');
     for (let i = 0; i < attrs.length; i++) {
       const el = attrs[i];
       // <svg class="octicon" aria-label="(opens in a new tab)"> 是无图标按钮的读屏文案，
