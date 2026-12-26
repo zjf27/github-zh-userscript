@@ -4,6 +4,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const anchorOf = require('./pattern-anchor.cjs');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -33,18 +34,9 @@ const localPatterns = [
   ...readJson(path.join(ROOT, 'data', 'patterns-4.json'), []),
 ];
 
-// 与 tools/import-ref.cjs 的 anchorOf 保持一致：取正则开头第一段必需字面量，
-// 引擎用它给规则分桶，避免每条文本都跑上千条正则。
-function anchorOf(source) {
-  const m = /^([A-Za-z][A-Za-z' ]{2,})/.exec(source);
-  if (m) return m[1].replace(/\s+/g, ' ').trim().toLowerCase();
-  const m2 = /([A-Za-z]{4,})/.exec(source);
-  return m2 ? m2[1].toLowerCase() : '';
-}
-
 const patterns = [
-  ...localPatterns.map((p) => [p[0], p[1], anchorOf(p[0]), 'i']),
-  ...ref.patterns.map((p) => [p[0], p[1], p[2] || '', p[3] || 'i']),
+  ...localPatterns.map((p) => [p[0], p[1], p[2] || anchorOf(p[0]), 'i']),
+  ...ref.patterns.map((p) => [p[0], p[1], p[2] || anchorOf(p[0]), p[3] || 'i']),
 ];
 
 const templates = {
