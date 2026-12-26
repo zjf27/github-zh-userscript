@@ -33,7 +33,7 @@ function norm(s) {
 
 // 1) static：按 key 聚合所有译法，取出现次数最多的；平票时 public 优先、其次页面名字典序
 // 参考词库里的脏数据：with 被译成「标签的内容，使用：」，全局启用会误伤
-const BLACKLIST = new Set(['with']);
+const BLACKLIST = new Set(['with', 'the']); // the 被译成「为：」是上下文碎片，全局启用会误伤普通文本
 const stat = new Map();
 let staticTotal = 0;
 for (const name of Object.keys(pages).sort()) {
