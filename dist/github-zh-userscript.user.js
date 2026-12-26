@@ -95,6 +95,11 @@
   function translateTextNode(node) {
     const raw = node.nodeValue;
     if (!raw || !raw.trim()) return;
+    const key = norm(raw);
+    if (key.length <= 2 && Object.prototype.hasOwnProperty.call(DICT, key)) {
+      const parent = node.parentElement;
+      if (!parent || !parent.closest('a, button, [role="button"], [role="menuitem"], [role="tab"]')) return;
+    }
     const hit = lookup(raw);
     if (hit == null) return;
     const m = SPLIT_WS.exec(raw);
