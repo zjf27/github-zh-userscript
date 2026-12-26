@@ -2420,6 +2420,7 @@
   "Tuesday": "星期二",
   "Turning on private contributions will show anonymized private activity on your profile.": "启用私有贡献后，将在你的个人资料中显示匿名化的私有活动。",
   "Turning on the activity overview will show an overview of your activity across organizations and repositories.": "开启活动概览后，将显示你在各组织和仓库中的活动概览。",
+  "Turning this off unassigns Copilot.": "关闭此项将取消分配 Copilot。",
   "Two-factor auth challenge solved with authenticator app": "已使用身份验证器应用完成双重验证挑战",
   "Two-factor auth requested": "已请求双重验证",
   "Two-factor authentication": "双重身份验证",
