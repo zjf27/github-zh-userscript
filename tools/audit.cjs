@@ -110,6 +110,22 @@ for (const f of tplFiles) {
 if (tplBadVal) err('templates.empty_value', tplBadVal + ' 条模板译法为空：' + tplSamples.join(' | '));
 if (tplBadIdx) err('templates.placeholder', tplBadIdx + ' 条模板占位符编号不合法：' + tplSamples.join(' | '));
 
+// ---------- README 计数 ----------
+const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+const readmeCounts = /静态词条\s+([\d,]+)\s*条、正则模式\s+([\d,]+)\s*条、跨节点模板\s+([\d,]+)\s*条/.exec(readme);
+if (!readmeCounts) {
+  err('readme.counts', 'README 未找到静态词条、正则模式、跨节点模板计数');
+} else {
+  const expected = [keys.length, localPatterns.length + refPatterns.length, tplCount];
+  const labels = ['静态词条', '正则模式', '跨节点模板'];
+  for (let i = 0; i < expected.length; i++) {
+    const actual = Number(readmeCounts[i + 1].replace(/,/g, ''));
+    if (actual !== expected[i]) {
+      err('readme.counts', labels[i] + ' README=' + actual + ' 实际=' + expected[i]);
+    }
+  }
+}
+
 // ---------- 产物一致性 ----------
 const distPath = path.join(ROOT, 'dist', 'github-zh-userscript.user.js');
 const pkg = readJson('package.json');

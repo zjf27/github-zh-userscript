@@ -42,7 +42,9 @@
   };
 
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-confirm', 'aria-description'];
+  const ATTR_SELECTOR = ATTRS.map(function (attr) { return '[' + attr + ']'; }).join(',');
   const SPLIT_WS = /^(\s*)([\s\S]*?)(\s*)$/;
+  const writtenText = new WeakMap();
 
   function norm(s) {
     return s.replace(/\s+/g, ' ').trim();
@@ -81,7 +83,11 @@
     if (hit == null) return;
     const m = SPLIT_WS.exec(raw);
     if (!m) return;
-    node.nodeValue = m[1] + hit + m[3];
+    const translated = m[1] + hit + m[3];
+    if (translated !== raw) {
+      writtenText.set(node, translated);
+      node.nodeValue = translated;
+    }
   }
 
   function inSkip(el) {
@@ -146,8 +152,25 @@
     for (let g = 0; g < tpl.gaps.length; g++) {
       const nodes = tpl.gaps[g];
       if (!nodes.length) continue;
-      nodes[0].nodeValue = segs[g];
-      for (let k = 1; k < nodes.length; k++) nodes[k].nodeValue = '';
+      writeText(nodes[0], segs[g]);
+      for (let k = 1; k < nodes.length; k++) writeText(nodes[k], '');
+    }
+  }
+
+  function writeText(node, value) {
+    if (node.nodeValue === value) return;
+    writtenText.set(node, value);
+    node.nodeValue = value;
+  }
+
+  function translateAttributes(el) {
+    if (inSkip(el) && el.tagName.toLowerCase() !== 'svg') return;
+    for (let j = 0; j < ATTRS.length; j++) {
+      const attr = ATTRS[j];
+      const value = el.getAttribute(attr);
+      if (!value) continue;
+      const hit = lookup(value);
+      if (hit != null && hit !== value) el.setAttribute(attr, hit);
     }
   }
 
@@ -185,18 +208,10 @@
     }
     for (let i = 0; i < nodes.length; i++) translateTextNode(nodes[i]);
 
-    const attrs = root.querySelectorAll('[placeholder],[title],[aria-label],[alt],[data-confirm],[aria-description]');
+    if (root.nodeType === 1) translateAttributes(root);
+    const attrs = root.querySelectorAll(ATTR_SELECTOR);
     for (let i = 0; i < attrs.length; i++) {
-      const el = attrs[i];
-      // <svg class="octicon" aria-label="(opens in a new tab)"> 是无图标按钮的读屏文案，
-      // 只翻它自身的属性，不进入 svg 内部（内部图形文本仍受 SKIP 保护）
-      if (inSkip(el) && el.tagName.toLowerCase() !== 'svg') continue;
-      for (let j = 0; j < ATTRS.length; j++) {
-        const v = el.getAttribute(ATTRS[j]);
-        if (!v) continue;
-        const hit = lookup(v);
-        if (hit != null) el.setAttribute(ATTRS[j], hit);
-      }
+      translateAttributes(attrs[i]);
     }
 
     const inputs = root.querySelectorAll('input[type="submit"],input[type="button"]');
@@ -245,14 +260,15 @@
     const m = /^(.*?)\s*·\s*GitHub$/.exec(t);
     if (!m) return;
     const hit = lookup(m[1]);
-    if (hit != null) document.title = hit + ' · GitHub';
+    const translated = hit == null ? null : hit + ' · GitHub';
+    if (translated != null && translated !== t) document.title = translated;
   }
 
   const observedShadows = new WeakSet();
   function observeShadow(sr) {
     if (observedShadows.has(sr)) return;
     observedShadows.add(sr);
-    mo.observe(sr, { childList: true, subtree: true, characterData: true });
+    mo.observe(sr, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
   let timer = null;
@@ -277,18 +293,28 @@
       if (m.type === 'childList') {
         for (let j = 0; j < m.addedNodes.length; j++) queue.add(m.addedNodes[j]);
       } else if (m.type === 'characterData') {
+        if (m.target.parentElement && m.target.parentElement.tagName === 'TITLE') {
+          translateTitle();
+          continue;
+        }
+        if (writtenText.get(m.target) === m.target.nodeValue) continue;
         queue.add(m.target);
         const rn = m.target.getRootNode && m.target.getRootNode();
         if (rn && rn.host && rn.host.tagName === 'RELATIVE-TIME') queue.add(rn.host);
+      } else if (m.type === 'attributes') {
+        queue.add(m.target);
       }
     }
-    schedule();
+    if (queue.size) schedule();
   });
 
   function boot() {
     translateRoot(document.body);
     translateTitle();
-    mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    mo.observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS
+    });
     // 自定义元素可能晚于首次扫描才升级并创建 shadow root，补两次全量刷新
     setTimeout(function () { translateRoot(document.body); }, 1000);
     setTimeout(function () { translateRoot(document.body); }, 3000);
