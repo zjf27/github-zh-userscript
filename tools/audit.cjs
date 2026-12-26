@@ -5,6 +5,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const anchorOf = require('./pattern-anchor.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const asJson = process.argv.includes('--json');
@@ -80,7 +81,7 @@ for (const { p, where } of localPatterns.concat(refPatterns)) {
     const n = Number(g.slice(1));
     if (n > groups) { badRef++; if (badRefSamples.length < 5) badRefSamples.push(where + ' 引用 ' + g + ' 但只有 ' + groups + ' 组'); }
   }
-  const anchor = p[2] || '';
+  const anchor = p[2] || anchorOf(p[0]);
   if (!anchor) noAnchor++;
   else if (/[A-Z]/.test(anchor)) { upperAnchor++; if (badRefSamples.length < 8) badRefSamples.push(where + ' 锚点含大写 ' + anchor); }
 }
