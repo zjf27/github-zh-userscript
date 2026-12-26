@@ -50,6 +50,7 @@ dist/                   发布的用户脚本
 node tools/import-ref.cjs <path-to-locals.js>   # 可选：从参考仓库重新生成 data/ref-dict.json
 node tools/merge.cjs    # 合并 data/dict-*.json → data/dict.json
 node tools/build.cjs    # 生成 dist/github-zh-userscript.user.js
+node tools/engine.test.cjs # Node 引擎回归测试（无第三方依赖）
 node tools/verify.cjs   # 真机验证（需要本机可访问 GitHub）
 node tools/audit.cjs    # 词库与产物体检，必须 AUDIT_OK（退出码 0）
 NODE_PATH=$(npm root -g) node tools/coverage.cjs --top 40   # 看还有哪些英文没翻
