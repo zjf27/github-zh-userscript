@@ -70,6 +70,11 @@
 | Watch | 关注 |
 | Watching | 关注中 |
 | Sponsor | 赞助 |
+| Agent | 智能体 |
+| Cloud agent | 云端智能体 |
+| Session | 会话 |
+| Artifact | 构件 |
+| AI credits | AI 额度 |
 | Sponsors | 赞助者 |
 | Gist | 代码片段 |
 | Organization | 组织 |

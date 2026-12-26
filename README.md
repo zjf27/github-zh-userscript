@@ -6,7 +6,7 @@
 
 ## 特性
 
-- **页面级词库**：覆盖 285 个 GitHub 页面（公开页与登录后页面），静态词条 15,246 条、正则模式 1,222 条、跨节点模板 201 条。
+- **页面级词库**：覆盖 285 个 GitHub 页面（公开页与登录后页面），静态词条 15,265 条、正则模式 1,222 条、跨节点模板 201 条。
 - **精确词典匹配**：只替换 GitHub 自身的 UI 文案（导航、按钮、标签、占位符、无障碍标签等），词典外的文本一律不动。
 - **用户内容保护**：`pre/code`、`.markdown-body`、评论、issue/PR 标题、用户名链接等区域直接跳过。
 - **动态文案**：支持「3 commits」「2 days ago」「Showing 42 results」这类带变量的文案。
@@ -51,6 +51,7 @@ node tools/import-ref.cjs <path-to-locals.js>   # 可选：从参考仓库重新
 node tools/merge.cjs    # 合并 data/dict-*.json → data/dict.json
 node tools/build.cjs    # 生成 dist/github-zh-userscript.user.js
 node tools/engine.test.cjs # Node 引擎回归测试（无第三方依赖）
+node tools/engine-mutations.test.cjs # 属性监听/回流丢弃回归测试
 node tools/verify.cjs   # 真机验证（需要本机可访问 GitHub）
 node tools/audit.cjs    # 词库与产物体检，必须 AUDIT_OK（退出码 0）
 NODE_PATH=$(npm root -g) node tools/coverage.cjs --top 40   # 看还有哪些英文没翻
