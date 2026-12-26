@@ -30,5 +30,14 @@
   "Participating, @mentions and custom": "参与中、@提及和自定义",
   "Dismiss alert": "忽略警报",
   "Tap into our ecosystem of apps, actions, and models to accelerate innovation.": "借助我们的应用、Actions 和模型生态系统加速创新。",
-  "User provisioning through SCIM": "通过 SCIM 预配用户"
+  "User provisioning through SCIM": "通过 SCIM 预配用户",
+  "Choose which repositories Copilot cloud agent should be enabled in. Copilot cloud agent will only be available where it is enabled for the repository and in the Copilot license policies.": "选择应在哪些仓库中启用 Copilot 云端智能体。只有在仓库和 Copilot 许可证策略中都启用时，Copilot 云端智能体才可用。",
+  "Configure which tools Copilot cloud agent uses to validate its work and iterate before requesting human review.": "配置 Copilot 云端智能体在请求人工审查前使用哪些工具来验证其工作并反复迭代。",
+  "Connect MCP servers to Copilot in all Copilot editors and Copilot cloud agent.": "在所有 Copilot 编辑器和 Copilot 云端智能体中将 MCP 服务器连接到 Copilot。",
+  "Copilot cloud agent": "Copilot 云端智能体",
+  "Copilot cloud agent access disabled": "Copilot 云端智能体访问已禁用",
+  "Ensure that Copilot cloud agent only accesses approved network resources while working on tasks.": "确保 Copilot 云端智能体在执行任务时只访问已批准的网络资源。",
+  "Limit Copilot cloud agent’s Internet access to only allow access to allowlisted locations": "限制 Copilot 云端智能体的互联网访问，仅允许访问允许列表中的位置",
+  "No Copilot cloud agent access": "无 Copilot 云端智能体访问权限",
+  "You can enable Copilot cloud agent for other users, but you won't be able to assign tasks to Copilot because you don't have a Copilot Pro, Copilot Pro+, Copilot Business or Copilot Enterprise license.": "你可以为其他用户启用 Copilot 云端智能体，但由于你没有 Copilot Pro、Copilot Pro+、Copilot Business 或 Copilot Enterprise 许可证，无法向 Copilot 分配任务。"
 }
